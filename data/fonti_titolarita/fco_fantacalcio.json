@@ -1,7 +1,32 @@
 {
  "fonte": "fantacalcio.it",
- "aggiornato": "2026-11-28T01:06:46.049654+00:00",
+ "aggiornato": "2026-11-28T23:22:43.297510+00:00",
  "giornata": 13,
  "via": "fantacalcio-online.com",
- "giocatori": {}
+ "giocatori": {
+  "5116": {
+   "nome": "Martinez Jo.",
+   "squadra": "inter",
+   "confidence": 0.7,
+   "percentuale": 70,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
+  "5823": {
+   "nome": "Baldanzi",
+   "squadra": "genoa",
+   "confidence": 0.5,
+   "percentuale": 50,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "6592": {
+   "nome": "Forson O.",
+   "squadra": "monza",
+   "confidence": 0.2,
+   "percentuale": 20,
+   "match_score": 1.0,
+   "lista": "panchina"
+  }
+ }
 }
