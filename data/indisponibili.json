@@ -1,35 +1,35 @@
 {
   "fonte": "sosfanta.com",
-  "aggiornato": "2026-12-01T08:21:05.230587+00:00",
+  "aggiornato": "2026-12-02T00:58:29.628446+00:00",
   "squadre": {
     "atalanta": {
       "infortunati": [
-        {
-          "nome": "Hien",
-          "dettaglio": "Fuori per una lesione del tendine prossimale del muscolo semimembranoso della coscia sinistra, in dubbio per la 14a",
-          "rientro_giornata": 14,
-          "id": "6046",
-          "match_score": 1.0
-        },
-        {
-          "nome": "Kossounou",
-          "dettaglio": "Lesione di medio-alto grado del bicipite femorale della coscia sinistra, in dubbio per la 14a",
-          "rientro_giornata": 14,
-          "id": "5578",
-          "match_score": 1.0
-        },
-        {
-          "nome": "Pompei",
-          "dettaglio": "Frattura della falange intermedia della mano destra, in dubbio per la 14a",
-          "rientro_giornata": 14,
-          "id": "7626",
-          "match_score": 1.0
-        },
         {
           "nome": "Raspadori",
           "dettaglio": "Sovraccarico dei flessori della coscia destra, in dubbio per la 14a",
           "rientro_giornata": 14,
           "id": "4371",
+          "match_score": 1.0
+        },
+        {
+          "nome": "Hien",
+          "dettaglio": "Fuori per una lesione del tendine prossimale del muscolo semimembranoso della coscia sinistra, in dubbio per la 15a",
+          "rientro_giornata": 15,
+          "id": "6046",
+          "match_score": 1.0
+        },
+        {
+          "nome": "Kossounou",
+          "dettaglio": "Lesione di medio-alto grado del bicipite femorale della coscia sinistra, in dubbio per la 15a",
+          "rientro_giornata": 15,
+          "id": "5578",
+          "match_score": 1.0
+        },
+        {
+          "nome": "Pompei",
+          "dettaglio": "Frattura della falange intermedia della mano destra, in dubbio per la 15a",
+          "rientro_giornata": 15,
+          "id": "7626",
           "match_score": 1.0
         },
         {
@@ -162,16 +162,9 @@
       "infortunati": [
         {
           "nome": "De Gea",
-          "dettaglio": "Problema muscolare al polpaccio destro, in dubbio per la 14a",
+          "dettaglio": "Indurimento al polpaccio destro, in dubbio per la 14a",
           "rientro_giornata": 14,
           "id": "2521",
-          "match_score": 1.0
-        },
-        {
-          "nome": "Pongracic",
-          "dettaglio": "Lesione mio-fasciale a carico del capo lungo del bicipite femorale della coscia destra, in dubbio per la 14a",
-          "rientro_giornata": 14,
-          "id": "5603",
           "match_score": 1.0
         },
         {
@@ -179,6 +172,13 @@
           "dettaglio": "Intervento chirurgico per la lesione del legamento crociato anteriore del ginocchio destro, in dubbio per la 15a",
           "rientro_giornata": 15,
           "id": "5449",
+          "match_score": 1.0
+        },
+        {
+          "nome": "Pongracic",
+          "dettaglio": "Lesione mio-fasciale a carico del capo lungo del bicipite femorale della coscia destra, in dubbio per la 15a",
+          "rientro_giornata": 15,
+          "id": "5603",
           "match_score": 1.0
         },
         {
@@ -263,14 +263,20 @@
         }
       ],
       "squalificati": [],
-      "diffidati": []
+      "diffidati": [
+        {
+          "nome": "Carlos Augusto",
+          "id": "5877",
+          "match_score": 1.0
+        }
+      ]
     },
     "juventus": {
       "infortunati": [
         {
           "nome": "Yildiz",
-          "dettaglio": "Operato per frattura al quinto metatarso del piede sinistro, in dubbio per la 15a",
-          "rientro_giornata": 15,
+          "dettaglio": "Operato per frattura al quinto metatarso del piede sinistro, in dubbio per la 16a",
+          "rientro_giornata": 16,
           "id": "6434",
           "match_score": 1.0
         },
@@ -309,8 +315,8 @@
       "infortunati": [
         {
           "nome": "Marusic",
-          "dettaglio": "Ricaduta, in dubbio per la 14a",
-          "rientro_giornata": 14,
+          "dettaglio": "Ricaduta, in dubbio per la 15a",
+          "rientro_giornata": 15,
           "id": "2188",
           "match_score": 1.0
         },
@@ -323,8 +329,8 @@
         },
         {
           "nome": "Sutalo J.",
-          "dettaglio": "Lesione al flessore, in dubbio per la 16a",
-          "rientro_giornata": 16,
+          "dettaglio": "Lesione al flessore, in dubbio per la 17a",
+          "rientro_giornata": 17,
           "id": "7580",
           "match_score": 1.0
         }
@@ -371,6 +377,11 @@
         }
       ],
       "diffidati": [
+        {
+          "nome": "Gaspar K.",
+          "id": "6632",
+          "match_score": 1.0
+        },
         {
           "nome": "Siebert",
           "id": "7240",
@@ -470,24 +481,10 @@
     "napoli": {
       "infortunati": [
         {
-          "nome": "Badiashile",
-          "dettaglio": "Lesione distrattiva di medio grado, in dubbio per la 14a",
-          "rientro_giornata": 14,
-          "id": "4664",
-          "match_score": 1.0
-        },
-        {
           "nome": "De Bruyne",
           "dettaglio": "Affaticamento muscolare, in dubbio per la 14a",
           "rientro_giornata": 14,
           "id": "2517",
-          "match_score": 1.0
-        },
-        {
-          "nome": "Di Lorenzo",
-          "dettaglio": "Lesione distrattiva del muscolo adduttore lungo della coscia sinistra, in dubbio per la 14a",
-          "rientro_giornata": 14,
-          "id": "2816",
           "match_score": 1.0
         },
         {
@@ -555,6 +552,11 @@
       ],
       "squalificati": [],
       "diffidati": [
+        {
+          "nome": "Delprato",
+          "id": "6664",
+          "match_score": 1.0
+        },
         {
           "nome": "Troilo",
           "id": "7235",
@@ -627,7 +629,7 @@
         },
         {
           "nome": "Cacciamani",
-          "dettaglio": "Problema muscolare al flessore della coscia sinistra, in dubbio per la 15a",
+          "dettaglio": "Elongazione al bicipite femorale della coscia sinistra, in dubbio per la 15a",
           "rientro_giornata": 15,
           "id": "7060",
           "match_score": 1.0
@@ -646,13 +648,6 @@
     "udinese": {
       "infortunati": [
         {
-          "nome": "Bertola",
-          "dettaglio": "Lesione al muscolo semimembranoso della coscia destra, in dubbio per la 14a",
-          "rientro_giornata": 14,
-          "id": "5820",
-          "match_score": 1.0
-        },
-        {
           "nome": "Davis K.",
           "dettaglio": "Problema muscolare, in dubbio per la 14a",
           "rientro_giornata": 14,
@@ -667,16 +662,23 @@
           "match_score": 1.0
         },
         {
+          "nome": "Bertola",
+          "dettaglio": "Lesione al muscolo semimembranoso della coscia destra, in dubbio per la 16a",
+          "rientro_giornata": 16,
+          "id": "5820",
+          "match_score": 1.0
+        },
+        {
           "nome": "Piotrowski",
-          "dettaglio": "Affaticamento muscolare, in dubbio per la 14a",
-          "rientro_giornata": 14,
+          "dettaglio": "Affaticamento muscolare, in dubbio per la 17a",
+          "rientro_giornata": 17,
           "id": "7198",
           "match_score": 1.0
         },
         {
           "nome": "Gueye",
-          "dettaglio": "Intervento chirurgico alla caviglia destra, in dubbio per la 17a",
-          "rientro_giornata": 17,
+          "dettaglio": "Intervento chirurgico alla caviglia destra, in dubbio per la 18a",
+          "rientro_giornata": 18,
           "id": "7272",
           "match_score": 1.0
         }
@@ -697,6 +699,13 @@
           "dettaglio": "Risentimento muscolare, in dubbio per la 14a",
           "rientro_giornata": 14,
           "id": "4845",
+          "match_score": 1.0
+        },
+        {
+          "nome": "Moreno M.",
+          "dettaglio": "Sovraccarico muscolare, in dubbio per la 14a",
+          "rientro_giornata": 14,
+          "id": "6890",
           "match_score": 1.0
         },
         {
