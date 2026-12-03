@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-02T14:55:24.250786+00:00",
+  "aggiornato": "2026-12-03T06:06:24.719333+00:00",
   "fonti_usate": [
     "fantacalcio.it",
     "gazzetta.it",
@@ -177,7 +177,7 @@
     "2765": {
       "nome": "Odgaard",
       "squadra": "bologna",
-      "confidence": 0.461,
+      "confidence": 0.645,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -186,10 +186,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.55,
-        "gazzetta.it": 0.3,
+        "gazzetta.it": 0.9,
         "sosfanta.com": 0.51
       },
-      "scarto": 0.25
+      "scarto": 0.39
     },
     "7172": {
       "nome": "Pessina Mas.",
@@ -245,15 +245,17 @@
     "487": {
       "nome": "De Silvestri",
       "squadra": "bologna",
-      "confidence": 0.2,
+      "confidence": 0.133,
       "fonti": [
-        "fantacalcio.it"
+        "fantacalcio.it",
+        "sosfanta.com"
       ],
-      "n_fonti": 1,
+      "n_fonti": 2,
       "valori": {
-        "fantacalcio.it": 0.2
+        "fantacalcio.it": 0.2,
+        "sosfanta.com": 0.05
       },
-      "scarto": null
+      "scarto": 0.15
     },
     "7326": {
       "nome": "Helland",
@@ -543,7 +545,7 @@
     "309": {
       "nome": "Dybala",
       "squadra": "roma",
-      "confidence": 0.697,
+      "confidence": 0.605,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -552,15 +554,15 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.7,
-        "gazzetta.it": 0.9,
+        "gazzetta.it": 0.6,
         "sosfanta.com": 0.49
       },
-      "scarto": 0.41
+      "scarto": 0.21
     },
     "5734": {
       "nome": "Soulè",
       "squadra": "roma",
-      "confidence": 0.731,
+      "confidence": 0.762,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -569,10 +571,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.9,
-        "gazzetta.it": 0.3,
+        "gazzetta.it": 0.4,
         "sosfanta.com": 0.95
       },
-      "scarto": 0.65
+      "scarto": 0.55
     },
     "5585": {
       "nome": "Malen",
@@ -1428,15 +1430,19 @@
     "6867": {
       "nome": "Valle",
       "squadra": "como",
-      "confidence": 0.45,
+      "confidence": 0.281,
       "fonti": [
-        "fantacalcio.it"
+        "fantacalcio.it",
+        "gazzetta.it",
+        "sosfanta.com"
       ],
-      "n_fonti": 1,
+      "n_fonti": 3,
       "valori": {
-        "fantacalcio.it": 0.45
+        "fantacalcio.it": 0.45,
+        "gazzetta.it": 0.3,
+        "sosfanta.com": 0.05
       },
-      "scarto": null
+      "scarto": 0.4
     },
     "6893": {
       "nome": "Kempf",
@@ -1522,15 +1528,19 @@
     "5036": {
       "nome": "Caqueret",
       "squadra": "como",
-      "confidence": 0.4,
+      "confidence": 0.262,
       "fonti": [
-        "fantacalcio.it"
+        "fantacalcio.it",
+        "gazzetta.it",
+        "sosfanta.com"
       ],
-      "n_fonti": 1,
+      "n_fonti": 3,
       "valori": {
-        "fantacalcio.it": 0.4
+        "fantacalcio.it": 0.4,
+        "gazzetta.it": 0.3,
+        "sosfanta.com": 0.05
       },
-      "scarto": null
+      "scarto": 0.35
     },
     "7669": {
       "nome": "Papaccioli",
@@ -1633,7 +1643,7 @@
     "4952": {
       "nome": "Monterisi",
       "squadra": "frosinone",
-      "confidence": 0.665,
+      "confidence": 0.557,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -1642,10 +1652,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.6,
-        "gazzetta.it": 0.9,
+        "gazzetta.it": 0.55,
         "sosfanta.com": 0.51
       },
-      "scarto": 0.39
+      "scarto": 0.09
     },
     "7469": {
       "nome": "Bracaglia",
@@ -1752,7 +1762,7 @@
     "7612": {
       "nome": "Bobcek",
       "squadra": "frosinone",
-      "confidence": 0.792,
+      "confidence": 0.685,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -1761,7 +1771,7 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.9,
-        "gazzetta.it": 0.9,
+        "gazzetta.it": 0.55,
         "sosfanta.com": 0.55
       },
       "scarto": 0.35
@@ -1886,7 +1896,7 @@
     "5757": {
       "nome": "Cittadini",
       "squadra": "frosinone",
-      "confidence": 0.397,
+      "confidence": 0.443,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -1895,10 +1905,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.4,
-        "gazzetta.it": 0.3,
+        "gazzetta.it": 0.45,
         "sosfanta.com": 0.49
       },
-      "scarto": 0.19
+      "scarto": 0.09
     },
     "7473": {
       "nome": "Cichella",
@@ -1988,7 +1998,7 @@
     "5436": {
       "nome": "Raimondo",
       "squadra": "frosinone",
-      "confidence": 0.442,
+      "confidence": 0.488,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -1997,10 +2007,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.55,
-        "gazzetta.it": 0.3,
+        "gazzetta.it": 0.45,
         "sosfanta.com": 0.45
       },
-      "scarto": 0.25
+      "scarto": 0.1
     },
     "2814": {
       "nome": "Provedel",
@@ -2073,7 +2083,7 @@
     "5982": {
       "nome": "Spence",
       "squadra": "inter",
-      "confidence": 0.532,
+      "confidence": 0.578,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -2082,10 +2092,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.75,
-        "gazzetta.it": 0.3,
+        "gazzetta.it": 0.45,
         "sosfanta.com": 0.49
       },
-      "scarto": 0.45
+      "scarto": 0.3
     },
     "7070": {
       "nome": "Sucic P.",
@@ -2192,15 +2202,19 @@
     "5116": {
       "nome": "Martinez Jo.",
       "squadra": "inter",
-      "confidence": 0.05,
+      "confidence": 0.127,
       "fonti": [
-        "fantacalcio.it"
+        "fantacalcio.it",
+        "gazzetta.it",
+        "sosfanta.com"
       ],
-      "n_fonti": 1,
+      "n_fonti": 3,
       "valori": {
-        "fantacalcio.it": 0.05
+        "fantacalcio.it": 0.05,
+        "gazzetta.it": 0.3,
+        "sosfanta.com": 0.05
       },
-      "scarto": null
+      "scarto": 0.25
     },
     "1926": {
       "nome": "Di Gennaro",
@@ -2256,7 +2270,7 @@
     "6274": {
       "nome": "Diouf",
       "squadra": "inter",
-      "confidence": 0.607,
+      "confidence": 0.499,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -2265,10 +2279,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.45,
-        "gazzetta.it": 0.9,
+        "gazzetta.it": 0.55,
         "sosfanta.com": 0.51
       },
-      "scarto": 0.45
+      "scarto": 0.1
     },
     "1870": {
       "nome": "Barella",
@@ -2371,15 +2385,19 @@
     "6669": {
       "nome": "Bonny",
       "squadra": "inter",
-      "confidence": 0.35,
+      "confidence": 0.242,
       "fonti": [
-        "fantacalcio.it"
+        "fantacalcio.it",
+        "gazzetta.it",
+        "sosfanta.com"
       ],
-      "n_fonti": 1,
+      "n_fonti": 3,
       "valori": {
-        "fantacalcio.it": 0.35
+        "fantacalcio.it": 0.35,
+        "gazzetta.it": 0.3,
+        "sosfanta.com": 0.05
       },
-      "scarto": null
+      "scarto": 0.3
     },
     "2170": {
       "nome": "Milinkovic-Savic V.",
@@ -2401,14 +2419,16 @@
     "2816": {
       "nome": "Di Lorenzo",
       "squadra": "napoli",
-      "confidence": 0.411,
+      "confidence": 0.377,
       "fonti": [
         "fantacalcio.it",
+        "gazzetta.it",
         "sosfanta.com"
       ],
-      "n_fonti": 2,
+      "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.7,
+        "gazzetta.it": 0.3,
         "sosfanta.com": 0.05
       },
       "scarto": 0.65
@@ -2637,17 +2657,19 @@
     "4664": {
       "nome": "Badiashile",
       "squadra": "napoli",
-      "confidence": 0.161,
+      "confidence": 0.204,
       "fonti": [
         "fantacalcio.it",
+        "gazzetta.it",
         "sosfanta.com"
       ],
-      "n_fonti": 2,
+      "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.25,
+        "gazzetta.it": 0.3,
         "sosfanta.com": 0.05
       },
-      "scarto": 0.2
+      "scarto": 0.25
     },
     "7563": {
       "nome": "Favasuli",
@@ -3395,7 +3417,7 @@
     "7537": {
       "nome": "Mitaj",
       "squadra": "genoa",
-      "confidence": 0.416,
+      "confidence": 0.281,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -3405,9 +3427,9 @@
       "valori": {
         "fantacalcio.it": 0.45,
         "gazzetta.it": 0.3,
-        "sosfanta.com": 0.49
+        "sosfanta.com": 0.05
       },
-      "scarto": 0.19
+      "scarto": 0.4
     },
     "7608": {
       "nome": "Wiafe",
@@ -3480,7 +3502,7 @@
     "5946": {
       "nome": "Sow",
       "squadra": "genoa",
-      "confidence": 0.3,
+      "confidence": 0.435,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -3490,9 +3512,9 @@
       "valori": {
         "fantacalcio.it": 0.5,
         "gazzetta.it": 0.3,
-        "sosfanta.com": 0.05
+        "sosfanta.com": 0.49
       },
-      "scarto": 0.45
+      "scarto": 0.2
     },
     "6164": {
       "nome": "Vitinha O.",
@@ -3597,7 +3619,7 @@
     "6170": {
       "nome": "Gineitis",
       "squadra": "torino",
-      "confidence": 0.596,
+      "confidence": 0.781,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -3606,10 +3628,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.55,
-        "gazzetta.it": 0.3,
+        "gazzetta.it": 0.9,
         "sosfanta.com": 0.95
       },
-      "scarto": 0.65
+      "scarto": 0.4
     },
     "5687": {
       "nome": "Vlasic",
@@ -3750,7 +3772,7 @@
     "7526": {
       "nome": "Comert",
       "squadra": "torino",
-      "confidence": 0.465,
+      "confidence": 0.281,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -3759,10 +3781,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.45,
-        "gazzetta.it": 0.9,
+        "gazzetta.it": 0.3,
         "sosfanta.com": 0.05
       },
-      "scarto": 0.85
+      "scarto": 0.4
     },
     "7535": {
       "nome": "Fitz-Jim",
@@ -3937,7 +3959,7 @@
     "6320": {
       "nome": "Doekhi",
       "squadra": "lazio",
-      "confidence": 0.48,
+      "confidence": 0.511,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -3946,10 +3968,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.6,
-        "gazzetta.it": 0.3,
+        "gazzetta.it": 0.4,
         "sosfanta.com": 0.51
       },
-      "scarto": 0.3
+      "scarto": 0.2
     },
     "7012": {
       "nome": "Provstgaard",
@@ -4324,7 +4346,7 @@
     "6485": {
       "nome": "Kristensen T.",
       "squadra": "atalanta",
-      "confidence": 0.608,
+      "confidence": 0.792,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -4333,10 +4355,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.9,
-        "gazzetta.it": 0.3,
+        "gazzetta.it": 0.9,
         "sosfanta.com": 0.55
       },
-      "scarto": 0.6
+      "scarto": 0.35
     },
     "554": {
       "nome": "Zappacosta",
@@ -4473,7 +4495,7 @@
     "7633": {
       "nome": "Obric",
       "squadra": "atalanta",
-      "confidence": 0.204,
+      "confidence": 0.185,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -4481,7 +4503,7 @@
       ],
       "n_fonti": 3,
       "valori": {
-        "fantacalcio.it": 0.25,
+        "fantacalcio.it": 0.2,
         "gazzetta.it": 0.3,
         "sosfanta.com": 0.05
       },
@@ -4490,7 +4512,7 @@
     "2640": {
       "nome": "Kolasinac",
       "squadra": "atalanta",
-      "confidence": 0.646,
+      "confidence": 0.462,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -4499,10 +4521,23 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.6,
-        "gazzetta.it": 0.9,
+        "gazzetta.it": 0.3,
         "sosfanta.com": 0.45
       },
-      "scarto": 0.45
+      "scarto": 0.3
+    },
+    "5578": {
+      "nome": "Kossounou",
+      "squadra": "atalanta",
+      "confidence": 0.3,
+      "fonti": [
+        "fantacalcio.it"
+      ],
+      "n_fonti": 1,
+      "valori": {
+        "fantacalcio.it": 0.3
+      },
+      "scarto": null
     },
     "7219": {
       "nome": "Bernasconi",
@@ -4847,7 +4882,7 @@
     "6039": {
       "nome": "Cabal",
       "squadra": "juventus",
-      "confidence": 0.631,
+      "confidence": 0.612,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -4855,7 +4890,7 @@
       ],
       "n_fonti": 3,
       "valori": {
-        "fantacalcio.it": 0.6,
+        "fantacalcio.it": 0.55,
         "gazzetta.it": 0.9,
         "sosfanta.com": 0.4
       },
@@ -4968,13 +5003,17 @@
       "squadra": "juventus",
       "confidence": 0.3,
       "fonti": [
-        "fantacalcio.it"
+        "fantacalcio.it",
+        "gazzetta.it",
+        "sosfanta.com"
       ],
-      "n_fonti": 1,
+      "n_fonti": 3,
       "valori": {
-        "fantacalcio.it": 0.3
+        "fantacalcio.it": 0.5,
+        "gazzetta.it": 0.3,
+        "sosfanta.com": 0.05
       },
-      "scarto": null
+      "scarto": 0.45
     },
     "5761": {
       "nome": "Zhegrova",
@@ -5510,22 +5549,18 @@
       },
       "scarto": 0.05
     },
-    "7203": {
-      "nome": "Jashari",
+    "2606": {
+      "nome": "Modric",
       "squadra": "milan",
-      "confidence": 0.781,
+      "confidence": 0.55,
       "fonti": [
-        "fantacalcio.it",
-        "gazzetta.it",
-        "sosfanta.com"
+        "fantacalcio.it"
       ],
-      "n_fonti": 3,
+      "n_fonti": 1,
       "valori": {
-        "fantacalcio.it": 0.55,
-        "gazzetta.it": 0.9,
-        "sosfanta.com": 0.95
+        "fantacalcio.it": 0.55
       },
-      "scarto": 0.4
+      "scarto": null
     },
     "6372": {
       "nome": "Moreira",
@@ -5613,15 +5648,17 @@
     "5022": {
       "nome": "Pavlovic",
       "squadra": "milan",
-      "confidence": 0.45,
+      "confidence": 0.65,
       "fonti": [
-        "fantacalcio.it"
+        "fantacalcio.it",
+        "gazzetta.it"
       ],
-      "n_fonti": 1,
+      "n_fonti": 2,
       "valori": {
-        "fantacalcio.it": 0.45
+        "fantacalcio.it": 0.45,
+        "gazzetta.it": 0.9
       },
-      "scarto": null
+      "scarto": 0.45
     },
     "5273": {
       "nome": "Estupinan",
@@ -5674,18 +5711,22 @@
       },
       "scarto": 0.35
     },
-    "2606": {
-      "nome": "Modric",
+    "7203": {
+      "nome": "Jashari",
       "squadra": "milan",
-      "confidence": 0.45,
+      "confidence": 0.742,
       "fonti": [
-        "fantacalcio.it"
+        "fantacalcio.it",
+        "gazzetta.it",
+        "sosfanta.com"
       ],
-      "n_fonti": 1,
+      "n_fonti": 3,
       "valori": {
-        "fantacalcio.it": 0.45
+        "fantacalcio.it": 0.45,
+        "gazzetta.it": 0.9,
+        "sosfanta.com": 0.95
       },
-      "scarto": null
+      "scarto": 0.5
     },
     "7572": {
       "nome": "Comotto",
@@ -5809,7 +5850,7 @@
     "7276": {
       "nome": "Cremaschi",
       "squadra": "parma",
-      "confidence": 0.712,
+      "confidence": 0.858,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -5817,11 +5858,11 @@
       ],
       "n_fonti": 3,
       "valori": {
-        "fantacalcio.it": 0.85,
-        "gazzetta.it": 0.3,
+        "fantacalcio.it": 0.75,
+        "gazzetta.it": 0.9,
         "sosfanta.com": 0.95
       },
-      "scarto": 0.65
+      "scarto": 0.2
     },
     "6206": {
       "nome": "Fabbian",
@@ -7430,7 +7471,7 @@
     "4260": {
       "nome": "Winks",
       "squadra": "cagliari",
-      "confidence": 0.712,
+      "confidence": 0.896,
       "fonti": [
         "fantacalcio.it",
         "gazzetta.it",
@@ -7439,10 +7480,10 @@
       "n_fonti": 3,
       "valori": {
         "fantacalcio.it": 0.85,
-        "gazzetta.it": 0.3,
+        "gazzetta.it": 0.9,
         "sosfanta.com": 0.95
       },
-      "scarto": 0.65
+      "scarto": 0.1
     },
     "7311": {
       "nome": "Romano",
