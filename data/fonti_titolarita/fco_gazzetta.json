@@ -1,6 +1,6 @@
 {
  "fonte": "gazzetta.it",
- "aggiornato": "2026-12-03T06:06:20.493667+00:00",
+ "aggiornato": "2026-12-03T19:20:33.111583+00:00",
  "giornata": 14,
  "via": "fantacalcio-online.com",
  "giocatori": {
@@ -14,6 +14,14 @@
   },
   "5498": {
    "nome": "Casale",
+   "squadra": "bologna",
+   "confidence": 0.9,
+   "percentuale": 90,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
+  "4734": {
+   "nome": "Miranda J.",
    "squadra": "bologna",
    "confidence": 0.9,
    "percentuale": 90,
@@ -60,6 +68,14 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
+  "184": {
+   "nome": "Bernardeschi",
+   "squadra": "bologna",
+   "confidence": 0.55,
+   "percentuale": 55,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
   "4436": {
    "nome": "Cambiaghi",
    "squadra": "bologna",
@@ -68,19 +84,11 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
-  "2765": {
-   "nome": "Odgaard",
+  "4359": {
+   "nome": "Piccoli",
    "squadra": "bologna",
-   "confidence": 0.9,
-   "percentuale": 90,
-   "match_score": 1.0,
-   "lista": "titolare"
-  },
-  "2167": {
-   "nome": "Orsolini",
-   "squadra": "bologna",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.55,
+   "percentuale": 55,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -95,8 +103,16 @@
   "7483": {
    "nome": "Alhassane",
    "squadra": "bologna",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.3,
+   "percentuale": 30,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "487": {
+   "nome": "De Silvestri",
+   "squadra": "bologna",
+   "confidence": 0.3,
+   "percentuale": 30,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -140,14 +156,6 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "184": {
-   "nome": "Bernardeschi",
-   "squadra": "bologna",
-   "confidence": 0.3,
-   "percentuale": 30,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
   "6675": {
    "nome": "Dovbyk",
    "squadra": "bologna",
@@ -164,24 +172,24 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "4359": {
-   "nome": "Piccoli",
+  "2765": {
+   "nome": "Odgaard",
    "squadra": "bologna",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.45,
+   "percentuale": 45,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "2167": {
+   "nome": "Orsolini",
+   "squadra": "bologna",
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "panchina"
   },
   "5841": {
    "nome": "Svilar",
-   "squadra": "roma",
-   "confidence": 0.9,
-   "percentuale": 90,
-   "match_score": 1.0,
-   "lista": "titolare"
-  },
-  "4807": {
-   "nome": "Hermoso",
    "squadra": "roma",
    "confidence": 0.9,
    "percentuale": 90,
@@ -212,11 +220,11 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
-  "5589": {
-   "nome": "Konè M.",
+  "22": {
+   "nome": "De Roon",
    "squadra": "roma",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.7,
+   "percentuale": 70,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -225,6 +233,14 @@
    "squadra": "roma",
    "confidence": 0.9,
    "percentuale": 90,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
+  "4998": {
+   "nome": "Molina N.",
+   "squadra": "roma",
+   "confidence": 0.3,
+   "percentuale": 30,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -244,11 +260,19 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
+  "5585": {
+   "nome": "Malen",
+   "squadra": "roma",
+   "confidence": 0.55,
+   "percentuale": 55,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
   "5734": {
    "nome": "Soulè",
    "squadra": "roma",
-   "confidence": 0.4,
-   "percentuale": 40,
+   "confidence": 0.9,
+   "percentuale": 90,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -263,8 +287,8 @@
   "4705": {
    "nome": "Balerdi",
    "squadra": "roma",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.6,
+   "percentuale": 60,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -276,6 +300,14 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
+  "4807": {
+   "nome": "Hermoso",
+   "squadra": "roma",
+   "confidence": 0.4,
+   "percentuale": 40,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
   "7529": {
    "nome": "Koulierakis",
    "squadra": "roma",
@@ -284,16 +316,8 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "22": {
-   "nome": "De Roon",
-   "squadra": "roma",
-   "confidence": 0.3,
-   "percentuale": 30,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "4998": {
-   "nome": "Molina N.",
+  "5589": {
+   "nome": "Konè M.",
    "squadra": "roma",
    "confidence": 0.3,
    "percentuale": 30,
@@ -311,21 +335,21 @@
   "6572": {
    "nome": "Castro S.",
    "squadra": "roma",
-   "confidence": 0.4,
-   "percentuale": 40,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "5585": {
-   "nome": "Malen",
-   "squadra": "roma",
-   "confidence": 0.6,
-   "percentuale": 60,
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "panchina"
   },
   "7301": {
    "nome": "Tornqvist",
+   "squadra": "monza",
+   "confidence": 0.9,
+   "percentuale": 90,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
+  "4925": {
+   "nome": "Carboni A.",
    "squadra": "monza",
    "confidence": 0.9,
    "percentuale": 90,
@@ -342,14 +366,6 @@
   },
   "7238": {
    "nome": "Kouadio",
-   "squadra": "monza",
-   "confidence": 0.9,
-   "percentuale": 90,
-   "match_score": 1.0,
-   "lista": "titolare"
-  },
-  "6659": {
-   "nome": "Lucchesi",
    "squadra": "monza",
    "confidence": 0.9,
    "percentuale": 90,
@@ -436,8 +452,8 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "4925": {
-   "nome": "Carboni A.",
+  "6659": {
+   "nome": "Lucchesi",
    "squadra": "monza",
    "confidence": 0.3,
    "percentuale": 30,
@@ -532,14 +548,6 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
-  "7414": {
-   "nome": "Kaiki",
-   "squadra": "como",
-   "confidence": 0.9,
-   "percentuale": 90,
-   "match_score": 1.0,
-   "lista": "titolare"
-  },
   "6869": {
    "nome": "Ramon",
    "squadra": "como",
@@ -548,11 +556,19 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
+  "6867": {
+   "nome": "Valle",
+   "squadra": "como",
+   "confidence": 0.7,
+   "percentuale": 70,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
   "7126": {
    "nome": "Baturina",
    "squadra": "como",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.3,
+   "percentuale": 30,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -620,6 +636,14 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
+  "7414": {
+   "nome": "Kaiki",
+   "squadra": "como",
+   "confidence": 0.3,
+   "percentuale": 30,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
   "6893": {
    "nome": "Kempf",
    "squadra": "como",
@@ -630,14 +654,6 @@
   },
   "7014": {
    "nome": "Smolcic I.",
-   "squadra": "como",
-   "confidence": 0.3,
-   "percentuale": 30,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "6867": {
-   "nome": "Valle",
    "squadra": "como",
    "confidence": 0.3,
    "percentuale": 30,
@@ -671,16 +687,16 @@
   "7127": {
    "nome": "Addai",
    "squadra": "como",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.4,
+   "percentuale": 40,
    "match_score": 1.0,
    "lista": "panchina"
   },
   "6967": {
    "nome": "Diao",
    "squadra": "como",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.6,
+   "percentuale": 60,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -1063,6 +1079,14 @@
   "6202": {
    "nome": "Beukema",
    "squadra": "napoli",
+   "confidence": 0.65,
+   "percentuale": 65,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
+  "2816": {
+   "nome": "Di Lorenzo",
+   "squadra": "napoli",
    "confidence": 0.9,
    "percentuale": 90,
    "match_score": 1.0,
@@ -1100,19 +1124,11 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
-  "5840": {
-   "nome": "Olivera",
-   "squadra": "napoli",
-   "confidence": 0.9,
-   "percentuale": 90,
-   "match_score": 1.0,
-   "lista": "titolare"
-  },
   "1852": {
    "nome": "Spinazzola",
    "squadra": "napoli",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.65,
+   "percentuale": 65,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -1156,14 +1172,6 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "2816": {
-   "nome": "Di Lorenzo",
-   "squadra": "napoli",
-   "confidence": 0.3,
-   "percentuale": 30,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
   "6809": {
    "nome": "Marianucci",
    "squadra": "napoli",
@@ -1175,8 +1183,8 @@
   "6638": {
    "nome": "Marin R.",
    "squadra": "napoli",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.35,
+   "percentuale": 35,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -1185,6 +1193,14 @@
    "squadra": "napoli",
    "confidence": 0.3,
    "percentuale": 30,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "5840": {
+   "nome": "Olivera",
+   "squadra": "napoli",
+   "confidence": 0.35,
+   "percentuale": 35,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -1239,16 +1255,8 @@
   "7240": {
    "nome": "Siebert",
    "squadra": "lecce",
-   "confidence": 0.9,
-   "percentuale": 90,
-   "match_score": 1.0,
-   "lista": "titolare"
-  },
-  "6989": {
-   "nome": "Tiago Gabriel",
-   "squadra": "lecce",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -1268,6 +1276,14 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
+  "6826": {
+   "nome": "Dembelè A.",
+   "squadra": "lecce",
+   "confidence": 0.9,
+   "percentuale": 90,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
   "7322": {
    "nome": "Ngom",
    "squadra": "lecce",
@@ -1279,8 +1295,8 @@
   "5029": {
    "nome": "Geubbels",
    "squadra": "lecce",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.6,
+   "percentuale": 60,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -1324,11 +1340,11 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "6826": {
-   "nome": "Dembelè A.",
+  "6989": {
+   "nome": "Tiago Gabriel",
    "squadra": "lecce",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.9,
+   "percentuale": 90,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -1367,8 +1383,8 @@
   "7252": {
    "nome": "Stulic",
    "squadra": "lecce",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.4,
+   "percentuale": 40,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -1439,16 +1455,16 @@
   "2857": {
    "nome": "Traorè Hj.",
    "squadra": "genoa",
-   "confidence": 0.45,
-   "percentuale": 45,
+   "confidence": 0.9,
+   "percentuale": 90,
    "match_score": 1.0,
    "lista": "titolare"
   },
-  "7608": {
-   "nome": "Wiafe",
+  "795": {
+   "nome": "El Shaarawy",
    "squadra": "genoa",
-   "confidence": 0.55,
-   "percentuale": 55,
+   "confidence": 0.9,
+   "percentuale": 90,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -1540,11 +1556,11 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "795": {
-   "nome": "El Shaarawy",
+  "7608": {
+   "nome": "Wiafe",
    "squadra": "genoa",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.3,
+   "percentuale": 30,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -1580,19 +1596,27 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
-  "7069": {
-   "nome": "Fortini",
+  "7220": {
+   "nome": "Belghali",
    "squadra": "torino",
    "confidence": 0.9,
    "percentuale": 90,
    "match_score": 1.0,
    "lista": "titolare"
   },
+  "7069": {
+   "nome": "Fortini",
+   "squadra": "torino",
+   "confidence": 0.3,
+   "percentuale": 30,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
   "6170": {
    "nome": "Gineitis",
    "squadra": "torino",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.6,
+   "percentuale": 60,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -1617,14 +1641,6 @@
    "squadra": "torino",
    "confidence": 0.9,
    "percentuale": 90,
-   "match_score": 1.0,
-   "lista": "titolare"
-  },
-  "7183": {
-   "nome": "Aboukhlal",
-   "squadra": "torino",
-   "confidence": 0.3,
-   "percentuale": 30,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -1671,8 +1687,8 @@
   "7526": {
    "nome": "Comert",
    "squadra": "torino",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.4,
+   "percentuale": 40,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -1687,29 +1703,37 @@
   "7624": {
    "nome": "Braganca",
    "squadra": "torino",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "panchina"
   },
   "5888": {
    "nome": "Casadei",
    "squadra": "torino",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.55,
+   "percentuale": 55,
    "match_score": 1.0,
    "lista": "panchina"
   },
   "7535": {
    "nome": "Fitz-Jim",
    "squadra": "torino",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.3,
+   "percentuale": 30,
    "match_score": 1.0,
    "lista": "panchina"
   },
   "6005": {
    "nome": "Ilkhan",
+   "squadra": "torino",
+   "confidence": 0.3,
+   "percentuale": 30,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "7183": {
+   "nome": "Aboukhlal",
    "squadra": "torino",
    "confidence": 0.3,
    "percentuale": 30,
@@ -1783,8 +1807,8 @@
   "6629": {
    "nome": "Dele-Bashiru",
    "squadra": "lazio",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.8,
+   "percentuale": 80,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -1967,16 +1991,16 @@
   "5422": {
    "nome": "Zalewski",
    "squadra": "atalanta",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.6,
+   "percentuale": 60,
    "match_score": 1.0,
    "lista": "titolare"
   },
   "554": {
    "nome": "Zappacosta",
    "squadra": "atalanta",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.55,
+   "percentuale": 55,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -1996,8 +2020,24 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
+  "7626": {
+   "nome": "Pompei",
+   "squadra": "atalanta",
+   "confidence": 0.3,
+   "percentuale": 30,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
   "2640": {
    "nome": "Kolasinac",
+   "squadra": "atalanta",
+   "confidence": 0.3,
+   "percentuale": 30,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "5578": {
+   "nome": "Kossounou",
    "squadra": "atalanta",
    "confidence": 0.3,
    "percentuale": 30,
@@ -2015,8 +2055,8 @@
   "7219": {
    "nome": "Bernasconi",
    "squadra": "atalanta",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -2047,8 +2087,8 @@
   "6844": {
    "nome": "Rowe",
    "squadra": "atalanta",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.4,
+   "percentuale": 40,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -2087,16 +2127,16 @@
   "4657": {
    "nome": "Celik",
    "squadra": "juventus",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "titolare"
   },
   "4976": {
    "nome": "Kalulu",
    "squadra": "juventus",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.9,
+   "percentuale": 90,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -2105,6 +2145,14 @@
    "squadra": "juventus",
    "confidence": 0.9,
    "percentuale": 90,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
+  "5520": {
+   "nome": "Cambiaso",
+   "squadra": "juventus",
+   "confidence": 0.55,
+   "percentuale": 55,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -2119,8 +2167,8 @@
   "4911": {
    "nome": "Douglas Luiz",
    "squadra": "juventus",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.4,
+   "percentuale": 40,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -2134,14 +2182,6 @@
   },
   "4973": {
    "nome": "McKennie",
-   "squadra": "juventus",
-   "confidence": 0.9,
-   "percentuale": 90,
-   "match_score": 1.0,
-   "lista": "titolare"
-  },
-  "7436": {
-   "nome": "Alajbegovic",
    "squadra": "juventus",
    "confidence": 0.9,
    "percentuale": 90,
@@ -2180,14 +2220,6 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "6766": {
-   "nome": "Kelly L.",
-   "squadra": "juventus",
-   "confidence": 0.3,
-   "percentuale": 30,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
   "294": {
    "nome": "Rugani",
    "squadra": "juventus",
@@ -2199,14 +2231,6 @@
   "6039": {
    "nome": "Cabal",
    "squadra": "juventus",
-   "confidence": 0.9,
-   "percentuale": 90,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "5520": {
-   "nome": "Cambiaso",
-   "squadra": "juventus",
    "confidence": 0.3,
    "percentuale": 30,
    "match_score": 1.0,
@@ -2215,8 +2239,8 @@
   "5680": {
    "nome": "Sarr P.",
    "squadra": "juventus",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.6,
+   "percentuale": 60,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -2225,6 +2249,14 @@
    "squadra": "juventus",
    "confidence": 0.3,
    "percentuale": 30,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "7436": {
+   "nome": "Alajbegovic",
+   "squadra": "juventus",
+   "confidence": 0.7,
+   "percentuale": 70,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -2287,8 +2319,8 @@
   "4994": {
    "nome": "Vojvoda",
    "squadra": "udinese",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -2327,8 +2359,8 @@
   "6212": {
    "nome": "Zarraga",
    "squadra": "udinese",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.9,
+   "percentuale": 90,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -2367,8 +2399,8 @@
   "6925": {
    "nome": "Palma",
    "squadra": "udinese",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.55,
+   "percentuale": 55,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -2508,6 +2540,14 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
+  "6496": {
+   "nome": "Bartesaghi",
+   "squadra": "milan",
+   "confidence": 0.3,
+   "percentuale": 30,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
   "7525": {
    "nome": "Diawara S.",
    "squadra": "milan",
@@ -2607,8 +2647,8 @@
   "7276": {
    "nome": "Cremaschi",
    "squadra": "parma",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -2679,8 +2719,8 @@
   "4137": {
    "nome": "Diego Carlos",
    "squadra": "parma",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.55,
+   "percentuale": 55,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -2943,8 +2983,8 @@
   "5851": {
    "nome": "Doig",
    "squadra": "sassuolo",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -2956,19 +2996,19 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
-  "6896": {
-   "nome": "Van Der Brempt",
+  "4374": {
+   "nome": "Walukiewicz",
    "squadra": "sassuolo",
    "confidence": 0.9,
    "percentuale": 90,
    "match_score": 1.0,
    "lista": "titolare"
   },
-  "4374": {
-   "nome": "Walukiewicz",
+  "7036": {
+   "nome": "Bakola",
    "squadra": "sassuolo",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.55,
+   "percentuale": 55,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -3039,8 +3079,8 @@
   "7329": {
    "nome": "Obrador",
    "squadra": "sassuolo",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.55,
+   "percentuale": 55,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -3060,8 +3100,8 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "7036": {
-   "nome": "Bakola",
+  "6896": {
+   "nome": "Van Der Brempt",
    "squadra": "sassuolo",
    "confidence": 0.3,
    "percentuale": 30,
@@ -3079,8 +3119,8 @@
   "6024": {
    "nome": "Sulemana I.",
    "squadra": "sassuolo",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -3108,11 +3148,11 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "6403": {
-   "nome": "Christensen O.",
+  "2521": {
+   "nome": "De Gea",
    "squadra": "fiorentina",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.55,
+   "percentuale": 55,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -3143,8 +3183,8 @@
   "4947": {
    "nome": "Brescianini",
    "squadra": "fiorentina",
-   "confidence": 0.55,
-   "percentuale": 55,
+   "confidence": 0.45,
+   "percentuale": 45,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -3196,6 +3236,14 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
+  "6403": {
+   "nome": "Christensen O.",
+   "squadra": "fiorentina",
+   "confidence": 0.45,
+   "percentuale": 45,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
   "158": {
    "nome": "Lezzerini",
    "squadra": "fiorentina",
@@ -3231,8 +3279,8 @@
   "7625": {
    "nome": "Goncalves P.",
    "squadra": "fiorentina",
-   "confidence": 0.45,
-   "percentuale": 45,
+   "confidence": 0.55,
+   "percentuale": 55,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -3308,11 +3356,11 @@
    "match_score": 1.0,
    "lista": "titolare"
   },
-  "6815": {
-   "nome": "Fadera",
+  "6010": {
+   "nome": "Fazzini",
    "squadra": "cagliari",
-   "confidence": 0.9,
-   "percentuale": 90,
+   "confidence": 0.4,
+   "percentuale": 40,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -3380,8 +3428,8 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
-  "6010": {
-   "nome": "Fazzini",
+  "6815": {
+   "nome": "Fadera",
    "squadra": "cagliari",
    "confidence": 0.3,
    "percentuale": 30,
@@ -3399,8 +3447,8 @@
   "7662": {
    "nome": "Grandu",
    "squadra": "cagliari",
-   "confidence": 0.3,
-   "percentuale": 30,
+   "confidence": 0.6,
+   "percentuale": 60,
    "match_score": 1.0,
    "lista": "panchina"
   },
