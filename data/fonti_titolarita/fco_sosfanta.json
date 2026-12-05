@@ -1,102 +1,30 @@
 {
  "fonte": "sosfanta.com",
- "aggiornato": "2026-12-05T00:39:30.496462+00:00",
+ "aggiornato": "2026-12-05T15:05:05.518417+00:00",
  "giornata": 14,
  "via": "fantacalcio-online.com",
  "giocatori": {
-  "7172": {
-   "nome": "Pessina Mas.",
-   "squadra": "bologna",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "487": {
-   "nome": "De Silvestri",
-   "squadra": "bologna",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "7068": {
-   "nome": "Vitik",
-   "squadra": "bologna",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "7528": {
-   "nome": "Amondarain",
-   "squadra": "bologna",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "6054": {
-   "nome": "Moro N.",
-   "squadra": "bologna",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "6675": {
-   "nome": "Dovbyk",
-   "squadra": "bologna",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "6833": {
-   "nome": "Mbangula",
-   "squadra": "bologna",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "610": {
-   "nome": "Gollini",
-   "squadra": "roma",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "6631": {
-   "nome": "Ghilardi",
-   "squadra": "roma",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "4807": {
-   "nome": "Hermoso",
-   "squadra": "roma",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "5589": {
-   "nome": "Konè M.",
-   "squadra": "roma",
-   "confidence": 0.05,
-   "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
   "7301": {
    "nome": "Tornqvist",
    "squadra": "monza",
    "confidence": 0.49,
    "percentuale": 49,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
+  "4925": {
+   "nome": "Carboni A.",
+   "squadra": "monza",
+   "confidence": 0.51,
+   "percentuale": 51,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
+  "6537": {
+   "nome": "Goglichidze",
+   "squadra": "monza",
+   "confidence": 0.51,
+   "percentuale": 51,
    "match_score": 1.0,
    "lista": "titolare"
   },
@@ -121,22 +49,6 @@
    "squadra": "monza",
    "confidence": 0.05,
    "percentuale": 5,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "6659": {
-   "nome": "Lucchesi",
-   "squadra": "monza",
-   "confidence": 0.49,
-   "percentuale": 49,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "7260": {
-   "nome": "Ziolkowski",
-   "squadra": "monza",
-   "confidence": 0.49,
-   "percentuale": 49,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -593,6 +505,94 @@
    "squadra": "lecce",
    "confidence": 0.45,
    "percentuale": 45,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "7172": {
+   "nome": "Pessina Mas.",
+   "squadra": "bologna",
+   "confidence": 0.05,
+   "percentuale": 5,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "487": {
+   "nome": "De Silvestri",
+   "squadra": "bologna",
+   "confidence": 0.05,
+   "percentuale": 5,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "7068": {
+   "nome": "Vitik",
+   "squadra": "bologna",
+   "confidence": 0.05,
+   "percentuale": 5,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "7528": {
+   "nome": "Amondarain",
+   "squadra": "bologna",
+   "confidence": 0.05,
+   "percentuale": 5,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "6054": {
+   "nome": "Moro N.",
+   "squadra": "bologna",
+   "confidence": 0.05,
+   "percentuale": 5,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "6675": {
+   "nome": "Dovbyk",
+   "squadra": "bologna",
+   "confidence": 0.05,
+   "percentuale": 5,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "6833": {
+   "nome": "Mbangula",
+   "squadra": "bologna",
+   "confidence": 0.05,
+   "percentuale": 5,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "610": {
+   "nome": "Gollini",
+   "squadra": "roma",
+   "confidence": 0.05,
+   "percentuale": 5,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "6631": {
+   "nome": "Ghilardi",
+   "squadra": "roma",
+   "confidence": 0.05,
+   "percentuale": 5,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "4807": {
+   "nome": "Hermoso",
+   "squadra": "roma",
+   "confidence": 0.05,
+   "percentuale": 5,
+   "match_score": 1.0,
+   "lista": "panchina"
+  },
+  "5589": {
+   "nome": "Konè M.",
+   "squadra": "roma",
+   "confidence": 0.05,
+   "percentuale": 5,
    "match_score": 1.0,
    "lista": "panchina"
   },
@@ -1132,6 +1132,14 @@
    "match_score": 1.0,
    "lista": "panchina"
   },
+  "5833": {
+   "nome": "Gila",
+   "squadra": "milan",
+   "confidence": 0.95,
+   "percentuale": 95,
+   "match_score": 1.0,
+   "lista": "titolare"
+  },
   "2606": {
    "nome": "Modric",
    "squadra": "milan",
@@ -1169,14 +1177,6 @@
    "squadra": "milan",
    "confidence": 0.45,
    "percentuale": 45,
-   "match_score": 1.0,
-   "lista": "panchina"
-  },
-  "4751": {
-   "nome": "Tomori",
-   "squadra": "milan",
-   "confidence": 0.05,
-   "percentuale": 5,
    "match_score": 1.0,
    "lista": "panchina"
   },
