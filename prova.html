@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prova API</title>
+<style>
+  body{margin:0;background:#0C1A12;color:#EAF4EC;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px;max-width:640px;margin:auto}
+  h1{font-size:20px;margin:0 0 4px} p{color:#9DB8A5;margin:6px 0 14px}
+  input,button{font:inherit;border-radius:10px;border:1px solid #2A4A35;padding:12px;width:100%;box-sizing:border-box}
+  input{background:#10231A;color:#EAF4EC;margin-bottom:10px}
+  button{background:#D8F651;color:#0C1A12;font-weight:700;border:0}
+  button:disabled{opacity:.5}
+  .riga{border:1px solid #2A4A35;border-radius:10px;padding:10px 12px;margin:8px 0;background:#10231A}
+  .ok{border-left:4px solid #6fdc8c} .ko{border-left:4px solid #ff6b6b} .av{border-left:4px solid #ffc857}
+  .t{font-weight:700} .d{color:#9DB8A5;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#9DB8A5}
+</style>
+</head>
+<body>
+<h1>Prova API-Football</h1>
+<p>Incolla la tua chiave e premi il pulsante. La chiave resta in questa pagina e viene inviata solo a api-football (v3.football.api-sports.io). Non viene salvata. Consuma circa 8 richieste su 100 al giorno.</p>
+<input id="chiave" type="password" autocomplete="off" placeholder="Chiave API" inputmode="text">
+<input id="stagione" type="text" value="2026" inputmode="numeric" aria-label="Stagione (anno di inizio)">
+<button id="vai">Avvia la prova</button>
+<div id="esito"></div>
+<script>
+const BASE = "https://v3.football.api-sports.io";
+const LEGA = 135;                         // Serie A
+const esito = document.getElementById("esito");
+let rimaste = null;
+
+function riga(tipo, titolo, dettaglio){
+  const d = document.createElement("div");
+  d.className = "riga " + tipo;
+  d.innerHTML = '<div class="t"></div><div class="d"></div>';
+  d.firstChild.textContent = titolo;
+  d.lastChild.textContent = dettaglio || "";
+  esito.appendChild(d);
+}
+function erroriDi(j){
+  const e = j && j.errors;
+  if(!e) return null;
+  const v = Array.isArray(e) ? e : Object.entries(e).map(([k,x]) => k + ": " + x);
+  return v.length ? v.join(" · ") : null;
+}
+async function chiama(chiave, percorso){
+  let r;
+  try{
+    r = await fetch(BASE + percorso, {headers:{"x-apisports-key": chiave}});
+  }catch(e){
+    return {rete:true, msg:String(e)};
+  }
+  const rem = r.headers.get("x-ratelimit-requests-remaining");
+  if(rem != null) rimaste = rem;
+  let j = null;
+  try{ j = await r.json(); }catch(e){}
+  return {http:r.status, json:j, err:erroriDi(j)};
+}
+
+async function prova(){
+  const chiave = document.getElementById("chiave").value.trim();
+  const s = document.getElementById("stagione").value.trim();
+  esito.innerHTML = "";
+  if(!chiave){ riga("ko","Manca la chiave"); return; }
+  const btn = document.getElementById("vai"); btn.disabled = true; btn.textContent = "In corso…";
+  try{
+    // 1. raggiungibilità e CORS, stato dell'account
+    let r = await chiama(chiave, "/status");
+    if(r.rete){
+      riga("ko","1. Il browser non riesce a chiamare l'API", r.msg + "\nProbabile blocco CORS o rete: servirebbe un intermediario.");
+      return;
+    }
+    if(r.err){ riga("ko","1. Chiave rifiutata", r.err); return; }
+    const a = r.json.response || {};
+    riga("ok","1. L'API risponde dal browser (nessun blocco CORS)",
+      "Piano: " + (a.subscription && a.subscription.plan) + "\nRichieste oggi: " +
+      (a.requests && a.requests.current) + " su " + (a.requests && a.requests.limit_day));
+
+    // 2. la stagione è accessibile? che copertura dichiara?
+    r = await chiama(chiave, `/leagues?id=${LEGA}&season=${s}`);
+    if(r.err){ riga("ko","2. Stagione " + s + " non accessibile", r.err); }
+    else{
+      const L = (r.json.response||[])[0];
+      const st = L && (L.seasons||[]).find(x => String(x.year) === s);
+      if(!st){ riga("ko","2. Stagione " + s + " non presente", "Risposte: " + (r.json.results||0)); }
+      else{
+        const c = st.coverage || {};
+        const f = c.fixtures || {};
+        riga("ok","2. Stagione " + s + " presente (" + st.start + " → " + st.end + ")",
+          "Copertura dichiarata:\n" +
+          "formazioni: " + f.lineups + " · eventi: " + f.events + "\n" +
+          "statistiche partita: " + f.statistics_fixtures + " · statistiche giocatori: " + f.statistics_players + "\n" +
+          "giocatori: " + c.players + " · infortuni: " + c.injuries + " · classifica: " + c.standings);
+      }
+    }
+
+    // 3. squadre
+    r = await chiama(chiave, `/teams?league=${LEGA}&season=${s}`);
+    let squadre = [];
+    if(r.err){ riga("ko","3. Squadre non disponibili", r.err); }
+    else{
+      squadre = (r.json.response||[]).map(x => x.team);
+      riga(squadre.length === 20 ? "ok":"av","3. Squadre: " + squadre.length, squadre.slice(0,6).map(t=>t.name).join(", ") + "…");
+    }
+
+    // 4. rosa di una squadra
+    if(squadre.length){
+      r = await chiama(chiave, `/players/squads?team=${squadre[0].id}`);
+      if(r.err){ riga("ko","4. Rosa non disponibile", r.err); }
+      else{
+        const rosa = ((r.json.response||[])[0]||{}).players || [];
+        const pos = {};
+        rosa.forEach(p => pos[p.position] = (pos[p.position]||0)+1);
+        riga(rosa.length ? "ok":"av","4. Rosa di " + squadre[0].name + ": " + rosa.length + " giocatori",
+          Object.entries(pos).map(([k,v]) => k + " " + v).join(" · "));
+      }
+    }
+
+    // 5. una partita già giocata
+    r = await chiama(chiave, `/fixtures?league=${LEGA}&season=${s}&status=FT`);
+    let giocate = [];
+    if(r.err){ riga("ko","5. Partite giocate non disponibili", r.err); }
+    else{
+      giocate = r.json.response || [];
+      const ultima = giocate[giocate.length-1];
+      riga(giocate.length ? "ok":"av","5. Partite concluse: " + giocate.length,
+        ultima ? "Ultima: " + ultima.teams.home.name + " " + ultima.goals.home + "-" + ultima.goals.away + " " + ultima.teams.away.name + " (" + ultima.fixture.date.slice(0,10) + ")" : "");
+      if(ultima){
+        // 6. statistiche per giocatore di quella partita
+        const id = ultima.fixture.id;
+        r = await chiama(chiave, `/fixtures/players?fixture=${id}`);
+        if(r.err){ riga("ko","6. Statistiche giocatori non disponibili", r.err); }
+        else{
+          const squadreP = r.json.response || [];
+          const giocatori = squadreP.flatMap(t => t.players || []);
+          let conVoto = 0, conMinuti = 0, conGol = 0;
+          giocatori.forEach(x => {
+            const s0 = (x.statistics||[])[0] || {};
+            if(s0.games && s0.games.rating) conVoto++;
+            if(s0.games && s0.games.minutes != null) conMinuti++;
+            if(s0.goals && s0.goals.total != null) conGol++;
+          });
+          const es = giocatori.find(x => ((x.statistics||[])[0]||{}).games && x.statistics[0].games.rating);
+          riga(giocatori.length ? "ok":"av","6. Statistiche giocatori della partita: " + giocatori.length,
+            "con voto di prestazione: " + conVoto + " · con minuti: " + conMinuti + " · con gol/assist: " + conGol +
+            (es ? "\nEsempio: " + es.player.name + ", voto " + es.statistics[0].games.rating + ", minuti " + es.statistics[0].games.minutes : ""));
+        }
+        // 7. formazioni ufficiali
+        r = await chiama(chiave, `/fixtures/lineups?fixture=${id}`);
+        if(r.err){ riga("ko","7. Formazioni non disponibili", r.err); }
+        else{
+          const L = r.json.response || [];
+          riga(L.length ? "ok":"av","7. Formazioni ufficiali: " + L.length + " squadre",
+            L.map(x => x.team.name + ": " + (x.startXI||[]).length + " titolari, " + (x.substitutes||[]).length + " panchina").join("\n"));
+        }
+      }
+    }
+
+    // 8. infortuni
+    r = await chiama(chiave, `/injuries?league=${LEGA}&season=${s}`);
+    if(r.err){ riga("ko","8. Infortuni non disponibili", r.err); }
+    else{
+      const n = (r.json.response||[]).length;
+      riga(n ? "ok":"av","8. Voci infortuni/squalifiche: " + n, "");
+    }
+
+    riga("av","Quota", "Richieste ancora disponibili oggi: " + (rimaste ?? "non indicato"));
+  }finally{
+    btn.disabled = false; btn.textContent = "Avvia la prova";
+  }
+}
+document.getElementById("vai").addEventListener("click", prova);
+</script>
+</body>
+</html>
