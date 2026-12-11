@@ -1,0 +1,21 @@
+name: Prova PitchAPI (una tantum)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esegue la prova
+        env:
+          PITCH_KEY: ${{ secrets.PITCH_KEY }}
+        run: python3 prove/prova_pitch.py
+      - name: Salva l'esito
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add prove/esito-pitch.txt
+          git commit -m "Esito prova PitchAPI" || echo "nulla da salvare"
+          git push
