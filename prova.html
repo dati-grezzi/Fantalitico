@@ -59,6 +59,19 @@ async function chiama(chiave, percorso){
   return {http:r.status, json:j, err:erroriDi(j)};
 }
 
+
+// Diagnosi: distingue rete/estensioni da CORS (senza consumare quota utile)
+async function diagnosi(chiave){
+  riga("warn","Diagnosi", "navigator.onLine = " + navigator.onLine + "\nPagina: " + location.origin);
+  // A. raggiungibilità pura (risposta opaca, nessuna regola CORS da rispettare)
+  try{ await fetch(BASE + "/status", {mode:"no-cors"}); riga("ok","A. Il server è raggiungibile","Quindi rete ed estensioni non bloccano: il problema è CORS.");
+  }catch(e){ riga("ko","A. Il server non è raggiungibile", String(e) + "\nProbabile blocco di rete, estensione (adblock/antivirus) o DNS. Riprova da un altro browser o dal telefono con dati mobili."); return; }
+  // B. richiesta semplice, senza intestazioni personalizzate (niente preflight)
+  try{ const r = await fetch(BASE + "/status"); const t = await r.text(); riga("ok","B. Senza intestazione personalizzata si legge la risposta", "HTTP " + r.status + " · " + t.slice(0,160));
+  }catch(e){ riga("ko","B. Senza intestazione personalizzata: bloccata", String(e) + "\nIl server non invia intestazioni CORS: dal browser non si può chiamare."); return; }
+  riga("ko","C. Conclusione","Le risposte semplici passano ma quella con la chiave no: il preflight (OPTIONS) non autorizza l'intestazione x-apisports-key da questo dominio.");
+}
+
 async function prova(){
   const chiave = document.getElementById("chiave").value.trim();
   const s = document.getElementById("stagione").value.trim();
@@ -69,7 +82,8 @@ async function prova(){
     // 1. raggiungibilità e CORS, stato dell'account
     let r = await chiama(chiave, "/status");
     if(r.rete){
-      riga("ko","1. Il browser non riesce a chiamare l'API", r.msg + "\nProbabile blocco CORS o rete: servirebbe un intermediario.");
+      riga("ko","1. Il browser non riesce a chiamare l'API", r.msg);
+      await diagnosi(chiave);
       return;
     }
     if(r.err){ riga("ko","1. Chiave rifiutata", r.err); return; }
