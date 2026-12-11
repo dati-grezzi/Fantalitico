@@ -62,7 +62,7 @@ async function chiama(chiave, percorso){
 
 // Diagnosi: distingue rete/estensioni da CORS (senza consumare quota utile)
 async function diagnosi(chiave){
-  riga("warn","Diagnosi", "navigator.onLine = " + navigator.onLine + "\nPagina: " + location.origin);
+  riga("av","Diagnosi", "navigator.onLine = " + navigator.onLine + "\nPagina: " + location.origin);
   // A. raggiungibilità pura (risposta opaca, nessuna regola CORS da rispettare)
   try{ await fetch(BASE + "/status", {mode:"no-cors"}); riga("ok","A. Il server è raggiungibile","Quindi rete ed estensioni non bloccano: il problema è CORS.");
   }catch(e){ riga("ko","A. Il server non è raggiungibile", String(e) + "\nProbabile blocco di rete, estensione (adblock/antivirus) o DNS. Riprova da un altro browser o dal telefono con dati mobili."); return; }
