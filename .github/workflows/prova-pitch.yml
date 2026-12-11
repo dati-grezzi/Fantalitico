@@ -11,11 +11,13 @@ jobs:
       - name: Esegue la prova
         env:
           PITCH_KEY: ${{ secrets.PITCH_KEY }}
-        run: python3 prove/prova_pitch.py
+        run: |
+          python3 prove/prova_pitch.py
+          python3 prove/prova_pitch2.py
       - name: Salva l'esito
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add prove/esito-pitch.txt
+          git add prove/esito-pitch.txt prove/esito-pitch2.txt
           git commit -m "Esito prova PitchAPI" || echo "nulla da salvare"
           git push
