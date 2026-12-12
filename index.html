@@ -594,6 +594,7 @@ async function loadData(){
 
   if(pl){
     S.db = pl.giocatori.filter(p => p.id && p.nome);
+    applicaNomiBreve();                              // nome in vista = cognome; nomeCompleto resta per gli abbinamenti
     S.db.forEach(p => S.byId.set(p.id, p));
   }
   syncExtraNamesIntoById();  // giocatori non riconosciuti (ID sintetico "x:..."): stub sicuro, mai undefined
@@ -634,8 +635,32 @@ async function loadData(){
 }
 
 /* ---------- motore ---------- */
+/* Nomi in vista. I dati hanno nomi completi ("Francesco Pio Esposito"): nelle schermate strette
+   (campo, liste) si legge il cognome. p.nomeCompleto resta il nome vero e serve per gli abbinamenti e la ricerca;
+   se il listone è importato e il giocatore è abbinato, vale il nome del listone ("Esposito Fr."). */
+const PARTICELLE_COGNOME = new Set(["de","di","da","del","della","dos","das","do","van","von","der","den","ter","ten","le","la","el","al","bin","dal","degli","dei","mac"]);
+const SUFFISSI_COGNOME = new Set(["jr","jr.","junior","ii","iii"]);
+function nomeBreve(nome){
+  const parti = String(nome||"").trim().split(/\s+/);
+  if(parti.length < 2) return parti[0] || "";
+  let i = parti.length - 1;
+  if(SUFFISSI_COGNOME.has(parti[i].toLowerCase()) && i > 0) i--;
+  while(i > 0 && PARTICELLE_COGNOME.has(parti[i-1].toLowerCase())) i--;
+  return parti.slice(i).join(" ");
+}
+function applicaNomiBreve(){
+  for(const p of S.db){ if(!p.nomeCompleto) p.nomeCompleto = p.nome; p.nome = nomeBreve(p.nomeCompleto); }
+  const conta = new Map();                           // stesso cognome nella stessa squadra: aggiungo l'iniziale
+  for(const p of S.db){ const k = (p.squadra||"")+"|"+p.nome; conta.set(k, (conta.get(k)||0)+1); }
+  for(const p of S.db){
+    if(conta.get((p.squadra||"")+"|"+p.nome) > 1){
+      const pr = String(p.nomeCompleto).trim().split(/\s+/)[0] || "";
+      if(pr && pr !== p.nome) p.nome = p.nome + " " + pr[0] + ".";
+    }
+  }
+}
 function playerSlugOf(p){                    // slug del giocatore dal nome (per rigoristi/indisponibili)
-  return normName(p.nome).replace(/\./g,"");
+  return normName(p.nomeCompleto || p.nome).replace(/\./g,"");
 }
 function ptsRange(){
   const v = Object.values(S.points);
@@ -886,7 +911,7 @@ function allineaListoneADb(){
   for(const p of S.db){
     const k = p.squadra||"";
     if(!perSquadra.has(k)) perSquadra.set(k,[]);
-    perSquadra.get(k).push({p, tok:tokNome(p.nome)});
+    perSquadra.get(k).push({p, tok:tokNome(p.nomeCompleto || p.nome)});
   }
   const squadreDb = [...perSquadra.keys()];
   let n = 0;
@@ -917,8 +942,9 @@ function allineaListoneADb(){
     if(usati.has(m.id)) continue;
     usati.add(m.id); n++;
     S.listoneAlias.set(g.id, m);
-    if(/^[PDCA]$/.test(g.ruolo||"")){ m.ruoloDati = m.ruoloDati || m.ruolo; m.ruolo = g.ruolo; }   // ruolo da fantacalcio: vince su quello ricavato dalla posizione in campo
+    if(/^[PDCA]$/.test(g.ruolo||"")){ m.ruoloDati = m.ruoloDati || m.ruolo; m.ruolo = g.ruolo; }   // ruolo del listone: vince su quello ricavato dalla posizione in campo
     S.listoneById.set(m.id, g);                   // quotazione/FVM del listone anche sotto l'ID dei dati
+    if(g.nome) m.nome = g.nome;                   // in vista, il nome ufficiale del listone
     if(g.fuoriSerieA) m.fuoriSerieA = true;
   }
   S._alias = {abbinati:n, totale:S.listone.giocatori.length};
@@ -926,7 +952,7 @@ function allineaListoneADb(){
 function buildNameIndex(){
   const idx=new Map();
   for(const p of S.db){
-    const k=normName(p.nome);
+    const k=normName(p.nomeCompleto || p.nome);
     if(!idx.has(k)) idx.set(k,[]);
     idx.get(k).push(p);
   }
@@ -940,7 +966,7 @@ function buildNameIndex(){
     const l = idx.get(k); if(!l.includes(p)) l.push(p);
   };
   for(const p of S.db){
-    const t = tokNome(p.nome);
+    const t = tokNome(p.nomeCompleto || p.nome);
     if(t.length < 2) continue;
     aggiungi(t.slice(1).join(""), p);                 // senza il primo nome
     aggiungi(t[t.length-1], p);                        // solo l'ultima parola
@@ -1459,7 +1485,7 @@ function renderSearchResults(){
   if(!box) return;
   const q = normName(searchQ);
   if(q.length < 2){ box.innerHTML = ""; return; }
-  const hits = S.db.filter(p => normName(p.nome).includes(q)).slice(0, 15);
+  const hits = S.db.filter(p => normName(p.nomeCompleto || p.nome).includes(q)).slice(0, 15);
   box.innerHTML = hits.map(p => {
     const role = roleOf(p), inRoster = S.roster.some(r => r.id === p.id);
     const full = rosterByRole(role).length >= ROLE_MAX[role];
@@ -2198,7 +2224,7 @@ function renderCellHa(){
   let risultati = "";
   if(nq.length >= 2){
     // candidati dal DB ufficiale (statistiche)
-    const cand = S.db.filter(p => nomeMatch(nomeCore(p.nome), nq)).map(p=>({id:p.id, nome:p.nome, squadra:p.squadra, ruolo:roleOf(p), inDb:true}));
+    const cand = S.db.filter(p => nomeMatch(nomeCore(p.nomeCompleto || p.nome), nq)).map(p=>({id:p.id, nome:p.nome, squadra:p.squadra, ruolo:roleOf(p), inDb:true}));
     const visti = new Set(cand.map(c=>c.id));
     // candidati dal listone ufficiale (anagrafica) non già presenti
     if(S.listone){
@@ -2379,7 +2405,7 @@ function renderAsta(){
       if(nomeMatch(nomeCore(g.nome), nq)) push({id:g.id, nome:g.nome, squadra:g.squadra, ruolo:g.ruolo, qt:g.qt});
     // dal players.json (se manca il listone)
     for(const p of S.db)
-      if(nomeMatch(nomeCore(p.nome), nq)) push({id:p.id, nome:p.nome, squadra:p.squadra, ruolo:roleOf(p), qt:null});
+      if(nomeMatch(nomeCore(p.nomeCompleto || p.nome), nq)) push({id:p.id, nome:p.nome, squadra:p.squadra, ruolo:roleOf(p), qt:null});
     cand = cand.slice(0, 8);
     head += `<div class="asta-cerca">` + (cand.length
       ? cand.map(o => `<div class="asta-hit" onclick="if(astaAdd(${JSON.stringify(o).replace(/"/g,'&quot;')})){S._astaQ='';} render()">
@@ -2783,7 +2809,7 @@ function getOggi(){
     if(gio.length < 8) continue;                           // previsione incompleta: non la mostro
     const per = {P:[], D:[], C:[], A:[]};
     gio.sort((a,b) => (tr[b.id].confidence - tr[a.id].confidence) || ((b.pv||0) - (a.pv||0)));
-    for(const p of gio){ const r = roleOf(p); if(per[r]) per[r].push(p.nome.split(" ").slice(-1)[0]); }
+    for(const p of gio){ const r = roleOf(p); if(per[r]) per[r].push(p.nome); }
     out[sq] = {modulo: [per.D.length, per.C.length, per.A.length].join("-"), P: per.P, D: per.D, C: per.C, A: per.A, ballottaggi: []};
   }
   return out;
