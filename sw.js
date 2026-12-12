@@ -1,4 +1,4 @@
-const CACHE = "fantalitico-v6";
+const CACHE = "fantalitico-v7";
 const SHELL = ["./", "index.html", "manifest.json", "icon-512.png"];
 
 self.addEventListener("install", e => {
