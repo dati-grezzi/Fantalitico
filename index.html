@@ -2252,23 +2252,35 @@ function renderCellHa(){
   let risultati = "";
   if(nq.length >= 2){
     // candidati dal DB ufficiale (statistiche)
-    const cand = S.db.filter(p => nomeMatch(nomeCore(p.nomeCompleto || p.nome), nq)).map(p=>({id:p.id, nome:p.nome, squadra:p.squadra, ruolo:roleOf(p), inDb:true}));
+    // un giocatore può avere più id (id dei dati + id del listone abbinato): si tiene una sola voce con tutti gli id
+    const capSq = t => { t = String(t||""); return t === t.toLowerCase() ? t.charAt(0).toUpperCase()+t.slice(1) : t; };
+    const cand = S.db.filter(p => nomeMatch(nomeCore(p.nomeCompleto || p.nome), nq)).map(p=>({id:p.id, ids:[p.id], nome:p.nome, squadra:capSq(p.squadra), ruolo:roleOf(p), inDb:true}));
+    const perId = new Map(cand.map(c=>[c.id, c]));
     const visti = new Set(cand.map(c=>c.id));
     // candidati dal listone ufficiale (anagrafica) non già presenti
     if(S.listone){
       for(const g of S.listone.giocatori){
         if(visti.has(g.id)) continue;
-        if(nomeMatch(nomeCore(g.nome), nq)){
-          cand.push({id:g.id, nome:g.nome, squadra:g.squadra, ruolo:g.ruolo||"?", inDb:true});
-          visti.add(g.id);
+        if(!nomeMatch(nomeCore(g.nome), nq)) continue;
+        const al = S.listoneAlias && S.listoneAlias.get(g.id);          // lo stesso giocatore nei dati
+        if(al){
+          let c = perId.get(al.id);
+          if(!c){
+            c = {id:al.id, ids:[al.id], nome:al.nome, squadra:capSq(al.squadra), ruolo:roleOf(al), inDb:true};
+            cand.push(c); perId.set(al.id, c); visti.add(al.id);
+          }
+          c.ids.push(g.id); visti.add(g.id);
+          continue;
         }
+        cand.push({id:g.id, ids:[g.id], nome:g.nome, squadra:g.squadra, ruolo:g.ruolo||"?", inDb:true});
+        visti.add(g.id);
       }
     }
     // candidati fuori listone (presenti nelle rose ma non altrove)
     for(const sid in (S.extraNames||{})){
       if(visti.has(sid)) continue;
       if(nomeMatch(nomeCore(S.extraNames[sid].nome), nq))
-        cand.push({id:sid, nome:S.extraNames[sid].nome, squadra:S.extraNames[sid].squadra, ruolo:"?", inDb:false});
+        cand.push({id:sid, ids:[sid], nome:S.extraNames[sid].nome, squadra:S.extraNames[sid].squadra, ruolo:"?", inDb:false});
     }
     cand.sort((a,b)=> a.nome.localeCompare(b.nome));
     const lista = cand.slice(0, 10);
@@ -2280,7 +2292,7 @@ function renderCellHa(){
         for(const lega of leghe){
           const rosters = (S.leagues[lega].rosters)||{};
           for(const squadra in rosters){
-            if((rosters[squadra]||[]).includes(p.id)) trovato.push({lega, squadra});
+            if((rosters[squadra]||[]).some(id => p.ids.includes(id))) trovato.push({lega, squadra});
           }
         }
         const rc = ROLE_COLOR[p.ruolo] || "var(--dim)";
