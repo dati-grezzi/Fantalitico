@@ -5,10 +5,10 @@ Forma: {id: "l_1rPvVD" | name: "1. Division" | country_code: "DEN" | image_url: 
 is_free: True
 Stagioni: ['2021/2022', '2022/2023', '2023/2024', '2024/2025', '2025/2026', '2026/2027']
 
-3. Partite corrente (2026/2027): 140
+3. Partite corrente (2026/2027): 141
 Stati: ['finished']
 Forma: {id: "m_0l9deA" | date: "2026-08-22" | time_utc: "2026-08-22T16:30:00Z" | status: "finished" | home_team: {id: "t_3CPHHF" | name: "Inter" | image_url: "https://cdn.pitchapi.dev…"} | away_team: {id: "t_1pp2Qa" | name: "Monza" | image_url: "https://cdn.pitchapi.dev…"} | score_home: 4 | score_away: 1}
-Prima: 2026-08-22T16:30:00Z · Ultima: 2026-12-07T19:45:00Z
+Prima: 2026-08-22T16:30:00Z · Ultima: 2026-12-11T19:45:00Z
 
 3. Partite precedente (2025/2026): 380
 Stati: ['finished']
@@ -16,24 +16,24 @@ Forma: {id: "m_0b41Pg" | date: "2025-08-23" | time_utc: "2025-08-23T16:30:00Z" |
 Prima: 2025-08-23T16:30:00Z · Ultima: 2026-05-24T19:45:00Z
 
 Partita usata
-m_3gFHXh · Fiorentina 3-1 Cagliari · 2026-12-07T19:45:00Z
+m_4P6LBN · Udinese 2-3 Frosinone · 2026-12-11T19:45:00Z
 
-4. Formazioni: 11 titolari, 11 panchina | 11 titolari, 15 panchina
+4. Formazioni: 11 titolari, 12 panchina | 11 titolari, 15 panchina
 confirmed: True
-Forma titolare: {player_id: "p_3l0aKp" | name: "David de Gea" | shirt_number: "43" | position_id: 11 | is_captain: True | pitch_x: 0.1 | pitch_y: 0.5}
-Forma panchinaro: {player_id: "p_3zFNX3" | name: "João Mário" | shirt_number: "17" | position_id: 1 | is_captain: False | pitch_x: 0 | pitch_y: 0}
+Forma titolare: {player_id: "p_0ahDAk" | name: "Maduka Okoye" | shirt_number: "40" | position_id: 11 | is_captain: False | pitch_x: 0.1 | pitch_y: 0.5}
+Forma panchinaro: {player_id: "p_3QG8G0" | name: "Lazar Jovanović" | shirt_number: "91" | position_id: 3 | is_captain: False | pitch_x: 0 | pitch_y: 0}
 
-5. Eventi: 17
-Tipi: {'goal': 4, 'substitution': 9, 'yellowcard': 3, 'redcard': 1}
-Forma gol: {event_type: "goal" | minute: 14 | minute_added: 0 | period: "FirstHalf" | team_id: "t_3V0mmv" | player: {id: "p_05oHwK" | name: "Michel Ndary Adopo" | position_id: null | image_url: "https://cdn.pitchapi.dev…"} | score_home: 0 | score_away: 0 | is_own_goal: False | is_penalty: False}
-Forma cambio: {event_type: "substitution" | minute: 31 | minute_added: 0 | period: "FirstHalf" | team_id: "t_3QzSiW" | player: {id: "p_0qPwnO" | name: "Valde" | position_id: null | image_url: "https://cdn.pitchapi.dev…"} | sub_in_player: {id: "p_3zFNX3" | name: "João Mário" | position_id: null | image_url: "https://cdn.pitchapi.dev…"} | is_own_goal: False | is_penalty: False}
+5. Eventi: 22
+Tipi: {'goal': 5, 'yellowcard': 8, 'substitution': 9}
+Forma gol: {event_type: "goal" | minute: 3 | minute_added: 0 | period: "FirstHalf" | team_id: "t_1YXpHZ" | player: {id: "p_2idjoz" | name: "Farès Ghedjemis" | position_id: null | image_url: "https://cdn.pitchapi.dev…"} | score_home: 0 | score_away: 0 | is_own_goal: False | is_penalty: False}
+Forma cambio: {event_type: "substitution" | minute: 59 | minute_added: 0 | period: "SecondHalf" | team_id: "t_1YXpHZ" | player: {id: "p_0Rq3IM" | name: "Giorgio Cittadini" | position_id: null | image_url: "https://cdn.pitchapi.dev…"} | sub_in_player: {id: "p_26eAfP" | name: "Omar Fayed" | position_id: null | image_url: "https://cdn.pitchapi.dev…"} | is_own_goal: False | is_penalty: False}
 
-6. Statistiche per giocatore: 47
-Forma: {player: {id: "p_3l0aKp" | name: "David de Gea" | position_id: null | image_url: "https://cdn.pitchapi.dev…"} | team_id: "t_3QzSiW" | stats: [1] {key: "top_stats" | stats: {Accurate long balls,Accurate passes,Acted as sweeper,Clearances,Defensive actions,Diving save,Errors led to shot,Fouls committed,Goals conceded,Goals prevented,High claim,Interceptions} | title: "Top stats"}}
+6. Statistiche per giocatore: 49
+Forma: {player: {id: "p_1cuNHL" | name: "Daniele Padelli" | position_id: null | image_url: "https://cdn.pitchapi.dev…"} | team_id: "t_2ur07g" | stats: [0] }
 Chiavi stat (primi 6 giocatori): 
 
-7. Profilo giocatore p_3l0aKp
-{id: "p_3l0aKp" | name: "David de Gea" | short_name: "D. de Gea" | shirt_number: "43" | position_id: 11 | country_code: "ESP" | image_url: "https://cdn.pitchapi.dev…"}
+7. Profilo giocatore p_0ahDAk
+{id: "p_0ahDAk" | name: "Maduka Okoye" | short_name: "M. Okoye" | shirt_number: "40" | position_id: 11 | country_code: "NGA" | image_url: "https://cdn.pitchapi.dev…"}
 
 Quota
-Richieste ancora disponibili oggi: 14992
+Richieste ancora disponibili oggi: 14993
