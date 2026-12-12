@@ -1345,6 +1345,25 @@ function signedSpan(x, d=2){
 
 /* ---------- TAB: ROSA ---------- */
 let searchQ = "", openId = null;
+const TRAD_INFORTUNIO = {"thigh":"coscia","muscle":"muscolare","knee":"ginocchio","ankle":"caviglia","calf":"polpaccio","hamstring":"femorale","shoulder":"spalla",
+  "tendon":"tendine","leg":"gamba","foot":"piede","back":"schiena","groin":"inguine","hip":"anca","head":"testa","concussion":"trauma cranico","illness":"malattia",
+  "virus":"virus","ligament":"legamento","knock":"colpo","hand":"mano","wrist":"polso","rib":"costola","unknown":"non specificato","injury":"infortunio","fracture":"frattura",
+  "surgery":"operazione","torn":"lesione","sprain":"distorsione","strain":"stiramento","jumpers":"tendine rotuleo"};
+function dettaglioInd(txt){                   // "Thigh Injury, rientro previsto 2026-12-20" → "coscia · rientro previsto 20/12/2026"
+  const [tipo, resto] = String(txt||"").split(", rientro previsto ");
+  const t = String(tipo||"").split(/\s+/).map(w => TRAD_INFORTUNIO[w.toLowerCase()] || w).filter(w => w !== "infortunio" || !/injury/i.test(tipo)).join(" ").trim();
+  let d = "";
+  if(resto){ const m = /^(\d{4})-(\d{2})-(\d{2})(.*)$/.exec(resto); d = m ? ` · rientro previsto ${m[3]}/${m[2]}/${m[1]}${m[4]||""}` : " · rientro previsto " + resto; }
+  return (t || "infortunio") + d;
+}
+function motivoIndisp(st){                    // {cat, dettaglio} dal fornitore dei dati, se c'è
+  const cat = S.indisponibili && S.indisponibili[st.squadra]; if(!cat) return null;
+  for(const k of ["squalificati","infortunati","dubbio"]){
+    const x = (cat[k]||[]).find(y => String(y.id) === String(st.id));
+    if(x) return {cat:k, dettaglio: x.dettaglio ? dettaglioInd(x.dettaglio) : ""};
+  }
+  return null;
+}
 function autoFlags(st){
   const team = st.squadra;
   const cat = S.indisponibili[team];                    // {squalificati:[{nome,id}], infortunati:[{nome,id,dettaglio}], ...}
@@ -1445,6 +1464,7 @@ function renderRosa(){
               flag(r,'rig')?'<span class="chip rig">R</span>':""}${flag(r,'sq')?'<span class="chip out">SQ</span>':""}${
               flag(r,'inf')?'<span class="chip out">IND</span>':""}${
               conflittoTitolarita(r)?'<span class="chip" style="background:#a66; color:#fff" title="Elencato indisponibile, ma le probabili formazioni lo danno oltre il 50% titolare">DUB</span>':""}${
+              motivoIndisp(st)?.cat === "dubbio" ? `<span class="chip" style="background:#b8860b; color:#fff" title="In dubbio: ${esc(motivoIndisp(st).dettaglio)}">?</span>` : ""}${
               st.fuoriSerieA?'<span class="chip out" title="Non più tesserato per un club di Serie A (fonte: listone ufficiale)">EX</span>':""}</div>
             <div class="bar"><i style="width:${Math.min(100, combinato/9*100)}%; background:${ROLE_COLOR[role]}"></i></div>
           </div>
@@ -1462,6 +1482,10 @@ function renderRosa(){
             return form.length ? `<div class="sub" style="margin:8px 0 0">Ultimi fm*:
               ${form.map(x => `<b style="color:var(--chalk)">${fmt(x.fv,1)}</b><span style="color:var(--dim)">(G${x.giornata})</span>`).join(" · ")}</div>` : "";
           })()}
+          ${(() => { const m = motivoIndisp(st); if(!m) return "";
+            const et = {infortunati:"🩹 Infortunato", squalificati:"🟥 Squalificato", dubbio:"❓ In dubbio"}[m.cat];
+            return `<div class="sub" style="margin:8px 0 0">${et}${m.dettaglio ? ": " + esc(m.dettaglio) : ""}
+              <span style="color:var(--dim)"> — dal fornitore dei dati, senza garanzia${m.cat==="dubbio" ? "; i dubbi non cambiano la titolarità mostrata" : ""}</span></div>`; })()}
           ${conflittoTitolarita(r) ? `<div class="sub" style="margin:8px 0 0; color:var(--red,#e55)">
             ⚠️ Contrasto tra fonti: elencato indisponibile, ma le probabili formazioni lo danno oltre il 50% titolare —
             controlla tu la situazione reale prima di affidarti al valore mostrato.</div>` : ""}
@@ -1802,9 +1826,11 @@ function openMetodo(){
       misurano i tiri subiti dalla squadra più che la bravura del portiere, e non vengono usate.</span></p>
       <p><b>Rigorista</b> — +0,30 al fantavoto atteso; il flag viene proposto in automatico
       da chi ha segnato più rigori (stagione attuale e precedente), ma resta modificabile.</p>
-      <p><b>Indisponibili</b> — gli squalificati sono ricavati dai cartellini (espulsione nell'ultima partita,
-      ammonizioni a multipli di cinque); la durata reale della squalifica non è nota. <b>Gli infortuni non sono
-      disponibili dai dati</b>: vanno segnati a mano. Verifica sempre prima della giornata.</p>
+      <p><b>Indisponibili</b> — infortuni, dubbi e squalifiche arrivano da un fornitore di dati, aggiornati più volte al giorno
+      <b>senza garanzia di accuratezza</b>; le squalifiche si ricavano anche dai cartellini (espulsione nell'ultima partita,
+      ammonizioni a multipli di cinque; la durata reale non è nota). Un infortunato o squalificato porta la titolarità al 2%;
+      un giocatore <b>in dubbio</b> è solo segnalato (?) e non cambia i numeri. Se il fornitore dice «indisponibile» ma le formazioni
+      previste lo schierano, compare DUB: verifica tu. Puoi sempre correggere a mano. Controlla prima della giornata.</p>
       <p><b>Titolarità</b> — Indice di Schierabilità = base × titolarità.
       La titolarità arriva dalle formazioni previste (o confermate) per la prossima giornata, con probabilità
       <b>fissate in modo prudente e non calibrate</b>; per le altre giornate, dalle presenze storiche (PV).
@@ -1846,7 +1872,7 @@ function openMetodo(){
         <tr><td style="padding:5px 6px"><b>P10–P90</b></td><td style="padding:5px 6px">Banda di incertezza del Monte Carlo: in 8 giornate su 10 il risultato cade qui dentro. Da ${N_SIM} simulazioni.</td></tr>
 
         <tr><td style="padding:5px 6px"><b>R</b></td><td style="padding:5px 6px">Rigorista designato: +0,30 al fantavoto atteso. Proposto da chi ha segnato più rigori, modificabile a mano.</td></tr>
-        <tr><td style="padding:5px 6px"><b>SQ</b> · <b>IND</b></td><td style="padding:5px 6px">Squalificato · Indisponibile per infortunio (segnato a mano). Portano la titolarità al 2%.</td></tr>
+        <tr><td style="padding:5px 6px"><b>SQ</b> · <b>IND</b></td><td style="padding:5px 6px">Squalificato · Indisponibile per infortunio (dal fornitore dei dati o segnato a mano). Portano la titolarità al 2%. Il ? giallo indica un giocatore in dubbio: nessun effetto sui numeri.</td></tr>
         <tr><td style="padding:5px 6px"><b>DUB</b></td><td style="padding:5px 6px">Dato per indisponibile, ma le formazioni previste lo danno titolare oltre il 50%. Da verificare a mano.</td></tr>
         <tr><td style="padding:5px 6px"><b>EX</b></td><td style="padding:5px 6px">Non più tesserato per un club di Serie A, secondo il tuo listone.</td></tr>
         <tr><td style="padding:5px 6px"><b>C</b></td><td style="padding:5px 6px">Capitano nel Top 11, con il bonus previsto dalle Regole Lega.</td></tr>
