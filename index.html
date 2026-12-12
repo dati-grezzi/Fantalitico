@@ -624,6 +624,7 @@ async function loadData(){
   if(tr && tr.giocatori) S.titolarita_reale = tr.giocatori;  // { player_id: {nome,squadra,confidence,tipo} } formazioni previste/confermate
   S.meta = meta;
   allineaListoneADb();   // abbina listone (ID di lega) e giocatori dei dati (ID del fornitore)
+  if(riallineaRose()) saveLocal();   // rose salvate prima del listone: ricollega i giocatori alle loro schede
 
   const dt = pl ? new Date(pl.aggiornato) : null;
   document.getElementById("subtitle").textContent = pl
@@ -882,7 +883,7 @@ function onListoneFile(input){
       for(const g of giocatori){
         if(g.fuoriSerieA && S.byId.has(g.id)) S.byId.get(g.id).fuoriSerieA = true;
       }
-      S._listoneReport={n:giocatori.length};
+      S._listoneReport={n:giocatori.length, rose:riallineaRose()};
       saveLocal(); render();
     }catch(err){
       S._listoneReport={errore: err.message||String(err)};
@@ -953,6 +954,37 @@ function allineaListoneADb(){
   }
   S._alias = {abbinati:n, totale:S.listone.giocatori.length};
 }
+/* Rose già salvate: un giocatore importato quando il listone non c'era (id sintetico "x:nome")
+   o salvato con l'id del listone resta staccato dalla sua scheda con le statistiche
+   (es. "Esposito F.P." → Francesco Pio Esposito). Qui ogni id viene ricollegato al giocatore
+   dei dati, se il collegamento è certo. Gira all'avvio e dopo ogni import del listone. */
+function riallineaRose(){
+  if(!S.db.length) return 0;
+  const idx = buildNameIndex();
+  let n = 0;
+  const nuovo = id => {
+    if(id == null) return id;
+    const al = S.listoneAlias && S.listoneAlias.get(id);
+    if(al && al.id !== id) return al.id;
+    if(typeof id === "string" && id.startsWith("x:")){
+      const c = idx.get(id.slice(2)) || [];
+      if(c.length === 1 && c[0].id != null && !String(c[0].id).startsWith("x:")){
+        const al2 = S.listoneAlias && S.listoneAlias.get(c[0].id);
+        return al2 ? al2.id : c[0].id;
+      }
+    }
+    return id;
+  };
+  const lista = arr => (arr||[]).map(id => { const v = nuovo(id); if(v !== id) n++; return v; });
+  const oggetti = arr => (arr||[]).forEach(r => { if(r && r.id != null){ const v = nuovo(r.id); if(v !== r.id){ r.id = v; n++; } } });
+  for(const L of Object.values(S.leagues||{})){
+    if(L.rosters) for(const t in L.rosters) L.rosters[t] = lista(L.rosters[t]);
+    oggetti(L.roster);
+  }
+  oggetti(S.standalone);
+  syncActive();
+  return n;
+}
 function buildNameIndex(){
   const idx=new Map();
   for(const p of S.db){
@@ -976,6 +1008,7 @@ function buildNameIndex(){
     aggiungi(t[t.length-1], p);                        // solo l'ultima parola
     aggiungi(t.slice(1).join("") + t[0][0], p);        // cognome + iniziale ("martinezl")
     aggiungi(t[t.length-1] + t[0][0], p);
+    aggiungi(t[t.length-1] + t.slice(0,-1).map(x => x[0]).join(""), p);   // "esposito" + "fp" (Francesco Pio)
   }
   // Complemento dal listone ufficiale: un giocatore nuovo/marginale che i dati
   // di partita non hanno ancora tracciato (0 presenze) ma il listone quotazioni sì,
