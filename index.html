@@ -932,7 +932,11 @@ function allineaListoneADb(){
       if(nomeDb === full) sc = 3;
       else if(c.tok.join(" ").includes(tk.join(" ")) && (c.tok.length===1 || nomeDb.endsWith(cognome) || c.tok.slice(1).join("").includes(cognome))) sc = 2;
       else if(cognome.length>=5 && c.tok.some(t => t.length>=4 && editDist(t, cognome)<=1)) sc = 1;
+      // doppio cognome scritto in modo diverso ("Floriani Mussolini" / "Romano Floriani", "Zambo Anguissa" / "Frank Anguissa"):
+      // basta una parola lunga in comune; vale solo se nella squadra il candidato è unico (spareggio sotto)
+      else if(tk.some(t => t.length>=5 && c.tok.includes(t))) sc = 0.8;
       if(!sc) continue;
+      if(sc >= 2 && c.tok.length > 1 && nomeDb.endsWith(cognome)) sc += 0.2;   // il cognome è l'ultima parola ("Eddy Kouadio" prima di "Yvan Kouadio Maye")
       if(ini && c.tok[0] && c.tok[0].startsWith(ini)) sc += 0.5;
       sc += (g.ruolo && g.ruolo===c.p.ruolo ? 0.25 : 0) + ((c.p.pv||0) > 0 ? 0.1 : 0);   // spareggio: stesso ruolo, ha giocato
       if(sc > bs){ bs = sc; best = [c]; } else if(sc === bs) best.push(c);
